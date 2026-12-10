@@ -71,6 +71,7 @@ window.app.store = store({
             href: "#/settings",
             icon: "ri-settings-3-line",
             label: "Settings",
+            isNew: () => app.store.update?.hasUpdate,
         },
     ],
 
@@ -101,6 +102,12 @@ window.app.store = store({
                 href: "#/settings/crons",
                 icon: "ri-time-line",
                 label: "Crons",
+            },
+            {
+                href: "#/settings/updates",
+                icon: "ri-download-cloud-2-line",
+                label: "Updates",
+                isNew: () => app.store.update?.hasUpdate,
             },
         ],
         AI: [
@@ -139,6 +146,16 @@ window.app.store = store({
         "#007d9c",
         "#3f3da9",
     ],
+
+    // the result of the last update check (null if not available)
+    update: null,
+    async loadUpdate() {
+        try {
+            app.store.update = await app.pb.send("/api/update", { method: "GET", requestKey: "appStore.loadUpdate" });
+        } catch {
+            // optional and not worth bothering the user
+        }
+    },
 
     settings: app.utils.getLocalHistory(SETTINGS_STORAGE_KEY, {}),
     isLoadingSettings: false,

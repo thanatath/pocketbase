@@ -51,6 +51,7 @@ export function appHeader() {
                                 }
                             },
                             t.span({ className: "txt" }, () => link.label),
+                            () => link.isNew?.() ? t.span({ className: "label sm info" }, "New") : null,
                         );
                     });
                 },

@@ -171,23 +171,34 @@ func Serve(app core.App, config ServeConfig) error {
 	app.OnTerminate().Bind(&hook.Handler[*core.TerminateEvent]{
 		Id: "pbGracefulShutdown",
 		Func: func(te *core.TerminateEvent) error {
-			cancelBaseCtx()
-
-			ctx, cancel := context.WithTimeout(context.Background(), 1*time.Second)
-			defer cancel()
-
 			wg.Add(1)
+			defer wg.Done() // on successful restart te.Next() never returns
 
-			_ = server.Shutdown(ctx)
+			timeout := 1 * time.Second
 
 			if te.IsRestart {
-				// wait for execve and other handlers up to 3 seconds before exit
-				time.AfterFunc(3*time.Second, func() {
-					wg.Done()
-				})
+				// let the running requests finish
+				timeout = 10 * time.Second
+
+				if listener != nil {
+					if err := keepListener(listener); err != nil {
+						app.Logger().Warn("Failed to keep the listener on restart", "error", err)
+					}
+				}
+
+				// the realtime connections never finish on their own
+				for id := range app.SubscriptionsBroker().Clients() {
+					app.SubscriptionsBroker().Unregister(id)
+				}
 			} else {
-				wg.Done()
+				cancelBaseCtx()
 			}
+
+			ctx, cancel := context.WithTimeout(context.Background(), timeout)
+			defer cancel()
+
+			_ = server.Shutdown(ctx)
+			cancelBaseCtx()
 
 			return te.Next()
 		},
@@ -249,7 +260,10 @@ func Serve(app core.App, config ServeConfig) error {
 			}
 		}
 
-		if e.Listener == nil {
+		inherited := inheritedListener()
+		if e.Listener == nil && inherited != nil {
+			listener = inherited
+		} else if e.Listener == nil {
 			listener, err = net.Listen("tcp", addr)
 			if err != nil {
 				return err

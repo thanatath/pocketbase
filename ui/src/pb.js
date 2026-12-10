@@ -46,6 +46,7 @@ app.pb.authStore.onChange((_, record) => {
         app.store.loadCollections();
         app.store.loadSettings();
         app.store.loadOAuth2Providers();
+        app.store.loadUpdate();
         return
     }
 

@@ -8,6 +8,7 @@ import { pageMailSettings } from "@/settings/mail/pageMailSettings";
 import { pageSQLConsole } from "@/settings/sql/pageSQLConsole";
 import { pageMCPSettings } from "@/settings/mcp/pageMCPSettings";
 import { pageStorageSettings } from "@/settings/storage/pageStorageSettings";
+import { pageUpdateSettings } from "@/settings/update/pageUpdateSettings";
 import { pageExportCollections } from "@/settings/sync/pageExportCollections";
 import { pageImportCollections } from "@/settings/sync/pageImportCollections";
 
@@ -160,6 +161,7 @@ app.routes.superuserOnly("#/settings/mail", pageMailSettings);
 app.routes.superuserOnly("#/settings/storage", pageStorageSettings);
 app.routes.superuserOnly("#/settings/backups", pageBackupsSettings);
 app.routes.superuserOnly("#/settings/crons", pageCronsSettings);
+app.routes.superuserOnly("#/settings/updates", pageUpdateSettings);
 app.routes.superuserOnly("#/settings/mcp", pageMCPSettings);
 app.routes.superuserOnly("#/settings/export-collections", pageExportCollections);
 app.routes.superuserOnly("#/settings/import-collections", pageImportCollections);

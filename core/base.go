@@ -10,7 +10,6 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"runtime"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -41,6 +40,7 @@ const (
 	LocalBackupsDirName       string = "backups"
 	LocalAutocertCacheDirName string = ".autocert_cache"
 	LocalNotifyDirName        string = ".notify"            // optional watched directory that is used as a cross-platform workaround for synchronizing various runtime states between multiple PocketBase instances pointing to the same pb_data
+	LocalUpdateDirName        string = ".pb_update"         // stores the database copy from before the last update
 	LocalTempDirName          string = ".pb_temp_to_delete" // temp pb_data sub directory that will be deleted on each app.Bootstrap()
 
 	// @todo consider removing after backups refactoring
@@ -887,17 +887,15 @@ func (app *BaseApp) NewBackupsFilesystem() (fsys *filesystem.System, err error) 
 	return fsys, nil
 }
 
+// evaluated on init because on Linux it changes after replacing the executable (e.g. on update)
+var execPath, execPathErr = os.Executable()
+
 // Restart restarts (aka. replaces) the current running application process.
 //
-// NB! It relies on execve which is supported only on UNIX based systems.
+// On Windows, where execve is not supported, the new process is started as a child one.
 func (app *BaseApp) Restart() error {
-	if runtime.GOOS == "windows" {
-		return errors.New("restart is not supported on windows")
-	}
-
-	execPath, err := os.Executable()
-	if err != nil {
-		return err
+	if execPathErr != nil {
+		return execPathErr
 	}
 
 	event := &TerminateEvent{}

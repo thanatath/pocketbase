@@ -80,6 +80,7 @@ func (app *BaseApp) CreateBackup(name string) error {
 	event.Exclude = []string{
 		LocalBackupsDirName,
 		LocalTempDirName,
+		LocalUpdateDirName,
 		LocalNotifyDirName,
 		LocalAutocertCacheDirName,
 		lostFoundDirName,

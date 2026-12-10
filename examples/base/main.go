@@ -11,7 +11,7 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/jsvm"
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
-	"ganigeorgiev.com/pocketbase/pocketbase/plugins/update"
+	"ganigeorgiev.com/pocketbase/pocketbase/plugins/selfupdate"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/hook"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/osutils"
 )
@@ -100,12 +100,10 @@ func main() {
 		Dir:          migrationsDir,
 	})
 
-	// update command
-	update.MustRegister(app, app.RootCmd, update.Config{
-		BaseURL:    "https://ganigeorgiev.com",
-		Project:    "pocketbase",
-		Repository: "pocketbase",
-		Channel:    "default",
+	// Settings > Updates
+	updater := selfupdate.MustRegister(app, selfupdate.Config{
+		Version: pocketbase.Version,
+		Repo:    "thanatath/pocketbase",
 	})
 
 	// static route to serves files from the provided public dir
@@ -121,7 +119,7 @@ func main() {
 		Priority: 999, // execute as latest as possible to allow users to provide their own route
 	})
 
-	if err := app.Start(); err != nil {
+	if err := updater.HandleStartError(app.Start()); err != nil {
 		log.Fatal(err)
 	}
 }
