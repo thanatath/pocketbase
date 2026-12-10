@@ -271,6 +271,7 @@ func Serve(app core.App, config ServeConfig) error {
 		} else {
 			listener = e.Listener
 		}
+		listener = newPausableListener(listener)
 
 		if e.InstallerFunc != nil {
 			app := e.App

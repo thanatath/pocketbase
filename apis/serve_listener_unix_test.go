@@ -3,6 +3,7 @@
 package apis
 
 import (
+	"errors"
 	"fmt"
 	"net"
 	"os"
@@ -23,10 +24,24 @@ func TestListenerSurvivesRestart(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		l = newPausableListener(l)
+		accepted := make(chan error, 1)
+		go func() {
+			_, err := l.Accept()
+			accepted <- err
+		}()
 		if err := keepListener(l); err != nil {
 			t.Fatal(err)
 		}
+		select {
+		case err := <-accepted:
+			t.Fatal("Expected Accept to block", err)
+		default:
+		}
 		l.Close()
+		if err := <-accepted; !errors.Is(err, net.ErrClosed) {
+			t.Fatal("Expected Accept to be closed", err)
+		}
 
 		conn, err := net.Dial("tcp", l.Addr().String()) // there is nobody to accept it yet
 		if err != nil {
