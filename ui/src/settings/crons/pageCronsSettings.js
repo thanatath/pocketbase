@@ -40,7 +40,7 @@ export function pageCronsSettings(route) {
                 }),
                 t.div(
                     { className: "txt-sm txt-hint m-t-sm" },
-                    "App cron jobs can be registered only programmatically with ",
+                    "Crons without an edit button are registered programmatically with ",
                     t.a({
                         href: `${import.meta.env.PB_DOCS_URL}/go-jobs-scheduling/`,
                         target: "_blank",

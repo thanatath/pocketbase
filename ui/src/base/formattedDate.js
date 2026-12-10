@@ -1,7 +1,23 @@
 window.app = window.app || {};
 window.app.components = window.app.components || {};
 
-const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const tzName = "Asia/Bangkok";
+
+// UTC date string -> "YYYY-MM-DD HH:mm:ss.nnn" in Thai time (display only)
+function toThaiDatetime(value) {
+    return new Date(value.replace(" ", "T"))
+        .toLocaleString("sv-SE", {
+            timeZone: tzName,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            fractionalSecondDigits: 3,
+        })
+        .replace(",", ".");
+}
 
 window.app.components.formattedDate = function(propsArg = {}) {
     const props = store({
@@ -21,7 +37,7 @@ window.app.components.formattedDate = function(propsArg = {}) {
             hidden: () => props.hidden,
             ariaDescription: app.attrs.tooltip(() => {
                 if (props.short && !!props.value) {
-                    return app.utils.toLocalDatetime(props.value) + "\n" + tzName;
+                    return toThaiDatetime(props.value) + "\n" + tzName;
                 }
 
                 return null;
@@ -38,7 +54,7 @@ window.app.components.formattedDate = function(propsArg = {}) {
             }
 
             if (props.short) {
-                const parts = props.value.split(" ");
+                const parts = toThaiDatetime(props.value).split(" ");
                 return [
                     t.span({ className: "primary-date" }, parts[0]),
                     t.span({ className: "secondary-date" }, parts[1]),
@@ -46,7 +62,7 @@ window.app.components.formattedDate = function(propsArg = {}) {
             }
 
             return [
-                t.span({ className: "primary-date" }, app.utils.toLocalDatetime(props.value)),
+                t.span({ className: "primary-date" }, toThaiDatetime(props.value)),
                 t.span({ className: "secondary-date" }, props.value),
             ];
         },

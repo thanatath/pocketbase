@@ -286,21 +286,10 @@ func (p *plugin) registerHooks() error {
 		}
 	}
 
-	if len(files) == 0 {
-		// no need to register the vms since there are no entrypoint files anyway
-		return nil
-	}
-
 	absHooksDir, err := filepath.Abs(p.config.HooksDir)
 	if err != nil {
 		return err
 	}
-
-	p.app.OnServe().BindFunc(func(e *core.ServeEvent) error {
-		e.Router.BindFunc(p.normalizeServeExceptions)
-
-		return e.Next()
-	})
 
 	// safe to be shared across multiple vms
 	requireRegistry := new(require.Registry)
@@ -331,6 +320,19 @@ func (p *plugin) registerHooks() error {
 			p.config.OnInit(vm)
 		}
 	}
+
+	p.registerCronScripts(sharedBinds)
+
+	if len(files) == 0 {
+		// no need to register the vms since there are no entrypoint files anyway
+		return nil
+	}
+
+	p.app.OnServe().BindFunc(func(e *core.ServeEvent) error {
+		e.Router.BindFunc(p.normalizeServeExceptions)
+
+		return e.Next()
+	})
 
 	// initiliaze the executor vms
 	executors := newPool(p.config.HooksPoolSize, func() *goja.Runtime {
