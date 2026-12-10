@@ -805,7 +805,20 @@ const utils = {
             val = "" + val;
         }
 
-        if (!val.length || !window.navigator?.clipboard) {
+        if (!val.length) {
+            return;
+        }
+
+        // the clipboard api is not available over plain http (e.g. when opened with a LAN IP)
+        if (!window.navigator?.clipboard) {
+            const focused = document.activeElement;
+            const textarea = document.createElement("textarea");
+            textarea.value = val;
+            (focused?.closest(".modal") || document.body).appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            textarea.remove();
+            focused?.focus();
             return;
         }
 

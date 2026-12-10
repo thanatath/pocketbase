@@ -1,0 +1,900 @@
+{
+  "api_request": {
+    "additionalProperties": false,
+    "properties": {
+      "body": {
+        "type": "object"
+      },
+      "method": {
+        "enum": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "type": "string"
+      },
+      "path": {
+        "description": "E.g. \"/api/custom?a=1\".",
+        "type": "string"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ],
+    "type": "object"
+  },
+  "auth_methods": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection"
+    ],
+    "type": "object"
+  },
+  "backup_create": {
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "description": "Must match [a-z0-9_-].zip. Leave empty to autogenerate.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "backup_delete": {
+    "additionalProperties": false,
+    "properties": {
+      "confirm": {
+        "description": "It cannot be undone. Must be the same as \"key\".",
+        "type": "string"
+      },
+      "key": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "key",
+      "confirm"
+    ],
+    "type": "object"
+  },
+  "backup_restore": {
+    "additionalProperties": false,
+    "properties": {
+      "confirm": {
+        "description": "It cannot be undone. Must be the same as \"key\".",
+        "type": "string"
+      },
+      "key": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "key",
+      "confirm"
+    ],
+    "type": "object"
+  },
+  "backups_list": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "collection_create": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "collection"
+    ],
+    "type": "object"
+  },
+  "collection_delete": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "confirm": {
+        "description": "It cannot be undone. Must be the same as \"collection\".",
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection",
+      "confirm"
+    ],
+    "type": "object"
+  },
+  "collection_dry_run_view": {
+    "additionalProperties": false,
+    "properties": {
+      "query": {
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "collection_fields": {
+    "additionalProperties": false,
+    "properties": {
+      "add": {
+        "description": "New fields, e.g. [{name, type, required}].",
+        "items": {},
+        "type": "array"
+      },
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "confirm": {
+        "description": "Required only with remove. Must be the same as \"collection\".",
+        "type": "string"
+      },
+      "dryRun": {
+        "type": "boolean"
+      },
+      "remove": {
+        "description": "Names of the fields to delete together with ALL their data.",
+        "items": {},
+        "type": "array"
+      },
+      "update": {
+        "description": "Changed fields by their current name, e.g. [{name, changes: {required: true}}]. To rename set changes.name.",
+        "items": {},
+        "type": "array"
+      }
+    },
+    "required": [
+      "collection"
+    ],
+    "type": "object"
+  },
+  "collection_get": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection"
+    ],
+    "type": "object"
+  },
+  "collection_oauth2_providers": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "collection_scaffolds": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "collection_truncate": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "confirm": {
+        "description": "It cannot be undone. Must be the same as \"collection\".",
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection",
+      "confirm"
+    ],
+    "type": "object"
+  },
+  "collection_update": {
+    "additionalProperties": false,
+    "properties": {
+      "changes": {
+        "description": "Only what has to change.",
+        "type": "object"
+      },
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection",
+      "changes"
+    ],
+    "type": "object"
+  },
+  "collections_import": {
+    "additionalProperties": false,
+    "properties": {
+      "collections": {
+        "items": {},
+        "type": "array"
+      },
+      "confirm": {
+        "description": "It cannot be undone. Must be \"IMPORT\".",
+        "type": "string"
+      },
+      "deleteMissing": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "collections",
+      "confirm"
+    ],
+    "type": "object"
+  },
+  "collections_list": {
+    "additionalProperties": false,
+    "properties": {
+      "fields": {
+        "description": "Comma separated fields to return.",
+        "type": "string"
+      },
+      "filter": {
+        "description": "PocketBase filter, e.g. status = \"paid\" && created > \"2026-12-01 00:00:00\". Use ~ for \"contains\".",
+        "type": "string"
+      },
+      "page": {
+        "type": "integer"
+      },
+      "perPage": {
+        "description": "Default to 30, max 1000.",
+        "type": "integer"
+      },
+      "sort": {
+        "description": "E.g. \"-created,id\".",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "cron_run": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "crons_list": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "file_get": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "filename": {
+        "type": "string"
+      },
+      "recordId": {
+        "type": "string"
+      },
+      "thumb": {
+        "description": "Image size, e.g. \"300x300\".",
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection",
+      "recordId",
+      "filename"
+    ],
+    "type": "object"
+  },
+  "health_check": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "log_get": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "type": "object"
+  },
+  "logs_delete_all": {
+    "additionalProperties": false,
+    "properties": {
+      "confirm": {
+        "description": "It cannot be undone. Must be \"DELETE ALL LOGS\".",
+        "type": "string"
+      }
+    },
+    "required": [
+      "confirm"
+    ],
+    "type": "object"
+  },
+  "logs_search": {
+    "additionalProperties": false,
+    "properties": {
+      "filter": {
+        "description": "Additional PocketBase filter, e.g. data.auth = \"users\".",
+        "type": "string"
+      },
+      "ip": {
+        "type": "string"
+      },
+      "level": {
+        "description": "Minimum level.",
+        "enum": [
+          "debug",
+          "info",
+          "warn",
+          "error"
+        ],
+        "type": "string"
+      },
+      "method": {
+        "description": "HTTP method.",
+        "type": "string"
+      },
+      "minTime": {
+        "description": "Minimum duration in milliseconds.",
+        "type": "number"
+      },
+      "page": {
+        "type": "integer"
+      },
+      "perPage": {
+        "description": "Default to 50.",
+        "type": "integer"
+      },
+      "since": {
+        "description": "Thai time (e.g. \"2026-12-10 09:00\") or how long ago (e.g. \"30m\", \"2h\", \"3d\").",
+        "type": "string"
+      },
+      "sort": {
+        "description": "Default to \"-created\" (newest first). E.g. \"-data.execTime\" for the slowest.",
+        "type": "string"
+      },
+      "status": {
+        "description": "HTTP status: \"404\", \"5xx\" or \"error\" (400 and above).",
+        "type": "string"
+      },
+      "text": {
+        "description": "Text to find anywhere in the log.",
+        "type": "string"
+      },
+      "until": {
+        "description": "Same format as since.",
+        "type": "string"
+      },
+      "url": {
+        "description": "Text in the url.",
+        "type": "string"
+      },
+      "user": {
+        "description": "User id. Requires logs.logAuthId in the settings.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "logs_stats": {
+    "additionalProperties": false,
+    "properties": {
+      "filter": {
+        "description": "Additional PocketBase filter, e.g. data.auth = \"users\".",
+        "type": "string"
+      },
+      "ip": {
+        "type": "string"
+      },
+      "level": {
+        "description": "Minimum level.",
+        "enum": [
+          "debug",
+          "info",
+          "warn",
+          "error"
+        ],
+        "type": "string"
+      },
+      "method": {
+        "description": "HTTP method.",
+        "type": "string"
+      },
+      "minTime": {
+        "description": "Minimum duration in milliseconds.",
+        "type": "number"
+      },
+      "since": {
+        "description": "Thai time (e.g. \"2026-12-10 09:00\") or how long ago (e.g. \"30m\", \"2h\", \"3d\").",
+        "type": "string"
+      },
+      "status": {
+        "description": "HTTP status: \"404\", \"5xx\" or \"error\" (400 and above).",
+        "type": "string"
+      },
+      "text": {
+        "description": "Text to find anywhere in the log.",
+        "type": "string"
+      },
+      "until": {
+        "description": "Same format as since.",
+        "type": "string"
+      },
+      "url": {
+        "description": "Text in the url.",
+        "type": "string"
+      },
+      "user": {
+        "description": "User id. Requires logs.logAuthId in the settings.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "logs_summary": {
+    "additionalProperties": false,
+    "properties": {
+      "filter": {
+        "description": "Additional PocketBase filter, e.g. data.auth = \"users\".",
+        "type": "string"
+      },
+      "groupBy": {
+        "enum": [
+          "url",
+          "status",
+          "method",
+          "user",
+          "auth",
+          "ip",
+          "userAgent",
+          "error",
+          "message",
+          "level",
+          "hour",
+          "day"
+        ],
+        "type": "string"
+      },
+      "ip": {
+        "type": "string"
+      },
+      "level": {
+        "description": "Minimum level.",
+        "enum": [
+          "debug",
+          "info",
+          "warn",
+          "error"
+        ],
+        "type": "string"
+      },
+      "limit": {
+        "description": "Default to 50.",
+        "type": "integer"
+      },
+      "method": {
+        "description": "HTTP method.",
+        "type": "string"
+      },
+      "minTime": {
+        "description": "Minimum duration in milliseconds.",
+        "type": "number"
+      },
+      "since": {
+        "description": "Thai time (e.g. \"2026-12-10 09:00\") or how long ago (e.g. \"30m\", \"2h\", \"3d\").",
+        "type": "string"
+      },
+      "sort": {
+        "description": "Default to total.",
+        "enum": [
+          "total",
+          "errors",
+          "avgTime",
+          "maxTime",
+          "value"
+        ],
+        "type": "string"
+      },
+      "status": {
+        "description": "HTTP status: \"404\", \"5xx\" or \"error\" (400 and above).",
+        "type": "string"
+      },
+      "text": {
+        "description": "Text to find anywhere in the log.",
+        "type": "string"
+      },
+      "until": {
+        "description": "Same format as since.",
+        "type": "string"
+      },
+      "url": {
+        "description": "Text in the url.",
+        "type": "string"
+      },
+      "user": {
+        "description": "User id. Requires logs.logAuthId in the settings.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "groupBy"
+    ],
+    "type": "object"
+  },
+  "record_create": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "data": {
+        "type": "object"
+      },
+      "files": {
+        "description": "Files to upload: [{field, name, base64}].",
+        "items": {},
+        "type": "array"
+      }
+    },
+    "required": [
+      "collection",
+      "data"
+    ],
+    "type": "object"
+  },
+  "record_delete": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection",
+      "id"
+    ],
+    "type": "object"
+  },
+  "record_get": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "expand": {
+        "description": "Comma separated relations to expand.",
+        "type": "string"
+      },
+      "fields": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection",
+      "id"
+    ],
+    "type": "object"
+  },
+  "record_update": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "data": {
+        "type": "object"
+      },
+      "files": {
+        "description": "Files to upload: [{field, name, base64}].",
+        "items": {},
+        "type": "array"
+      },
+      "id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection",
+      "id",
+      "data"
+    ],
+    "type": "object"
+  },
+  "records_batch": {
+    "additionalProperties": false,
+    "properties": {
+      "requests": {
+        "description": "E.g. [{\"method\": \"POST\", \"url\": \"/api/collections/example/records\", \"body\": {}}].",
+        "items": {},
+        "type": "array"
+      }
+    },
+    "required": [
+      "requests"
+    ],
+    "type": "object"
+  },
+  "records_list": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "expand": {
+        "description": "Comma separated relations to expand.",
+        "type": "string"
+      },
+      "fields": {
+        "description": "Comma separated fields to return.",
+        "type": "string"
+      },
+      "filter": {
+        "description": "PocketBase filter, e.g. status = \"paid\" && created > \"2026-12-01 00:00:00\". Use ~ for \"contains\".",
+        "type": "string"
+      },
+      "page": {
+        "type": "integer"
+      },
+      "perPage": {
+        "description": "Default to 30, max 1000.",
+        "type": "integer"
+      },
+      "skipTotal": {
+        "description": "Faster for large collections.",
+        "type": "boolean"
+      },
+      "sort": {
+        "description": "E.g. \"-created,id\".",
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection"
+    ],
+    "type": "object"
+  },
+  "server_info": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "settings_apple_client_secret": {
+    "additionalProperties": false,
+    "properties": {
+      "clientId": {
+        "type": "string"
+      },
+      "duration": {
+        "type": "number"
+      },
+      "keyId": {
+        "type": "string"
+      },
+      "privateKey": {
+        "type": "string"
+      },
+      "teamId": {
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "settings_get": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "settings_test_email": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "type": "string"
+      },
+      "email": {
+        "type": "string"
+      },
+      "template": {
+        "description": "E.g. verification, password-reset, email-change, otp.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "template"
+    ],
+    "type": "object"
+  },
+  "settings_test_s3": {
+    "additionalProperties": false,
+    "properties": {
+      "filesystem": {
+        "enum": [
+          "storage",
+          "backups"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "filesystem"
+    ],
+    "type": "object"
+  },
+  "settings_update": {
+    "additionalProperties": false,
+    "properties": {
+      "changes": {
+        "type": "object"
+      },
+      "confirm": {
+        "description": "Required only for logs.maxDays and logs.minLevel because they delete logs. Must be \"logs\".",
+        "type": "string"
+      }
+    },
+    "required": [
+      "changes"
+    ],
+    "type": "object"
+  },
+  "sql_execute": {
+    "additionalProperties": false,
+    "properties": {
+      "confirm": {
+        "description": "It cannot be undone. Must be \"EXECUTE\".",
+        "type": "string"
+      },
+      "query": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "query",
+      "confirm"
+    ],
+    "type": "object"
+  },
+  "sql_query": {
+    "additionalProperties": false,
+    "properties": {
+      "database": {
+        "description": "Default to data.",
+        "enum": [
+          "data",
+          "logs"
+        ],
+        "type": "string"
+      },
+      "query": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object"
+  },
+  "user_impersonate": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "duration": {
+        "description": "In seconds.",
+        "type": "number"
+      },
+      "id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection",
+      "id"
+    ],
+    "type": "object"
+  },
+  "user_send_otp": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "email": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection",
+      "email"
+    ],
+    "type": "object"
+  },
+  "user_send_password_reset": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "email": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection",
+      "email"
+    ],
+    "type": "object"
+  },
+  "user_send_verification": {
+    "additionalProperties": false,
+    "properties": {
+      "collection": {
+        "description": "Collection name or id.",
+        "type": "string"
+      },
+      "email": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "collection",
+      "email"
+    ],
+    "type": "object"
+  }
+}

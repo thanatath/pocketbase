@@ -229,3 +229,30 @@ var wildcardPlaceholderRegex = regexp.MustCompile(`/{.+\.\.\.}$`)
 func stripWildcard(pattern string) string {
 	return wildcardPlaceholderRegex.ReplaceAllString(pattern, "/")
 }
+
+// Routes returns the patterns (e.g. "GET /api/health") of all routes
+// registered in the current group and its children.
+func (group *RouterGroup[T]) Routes() []string {
+	return group.routes("")
+}
+
+func (group *RouterGroup[T]) routes(prefix string) []string {
+	var result []string
+
+	prefix += group.Prefix
+
+	for _, child := range group.children {
+		switch v := child.(type) {
+		case *RouterGroup[T]:
+			result = append(result, v.routes(prefix)...)
+		case *Route[T]:
+			pattern := prefix + v.Path
+			if v.Method != "" {
+				pattern = v.Method + " " + pattern
+			}
+			result = append(result, pattern)
+		}
+	}
+
+	return result
+}

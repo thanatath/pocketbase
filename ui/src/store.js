@@ -103,6 +103,13 @@ window.app.store = store({
                 label: "Crons",
             },
         ],
+        AI: [
+            {
+                href: "#/settings/mcp",
+                icon: "ri-robot-2-line",
+                label: "MCP",
+            },
+        ],
         Sync: [
             {
                 href: "#/settings/export-collections",
