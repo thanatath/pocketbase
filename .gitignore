@@ -1,0 +1,13 @@
+/.vscode/
+.idea
+.DS_Store
+
+# builds
+/.builds/
+*.exe
+pb_data/
+
+# tests coverage
+coverage.out
+
+*.todo
