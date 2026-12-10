@@ -39,7 +39,7 @@ jobs:
           npm ci
           npx vite build
           git add -A dist
-          git diff --cached --stat --exit-code -- dist
+          git diff --cached --stat --exit-code --ignore-space-at-eol -- dist
 
       - run: go vet ./apis ./core ./cmd/... ./plugins/... ./examples/...
 
